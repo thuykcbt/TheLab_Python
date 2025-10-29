@@ -1,0 +1,125 @@
+CanvasExample1:
+
+<CanvasExample1>:
+    canvas
+<ImageLabExample@GridLayout>:
+    cols :3
+    Image:
+        source : "images/cake.jpg"
+    Image:
+        source : "images/cake.jpg"
+        allow_stretch : True
+    Image:
+        source : "images/cake.jpg"
+        allow_stretch : True
+        keep_ratio : False
+
+
+<WidgetButton>:
+    cols : 3
+    ToggleButton:
+        text : "OFF"
+        size_hint : 0.2,None
+        on_state :root.toggle_button(self)
+    Button:
+        text : " Count "
+        on_press : root.on_button_click()
+        disabled : root.count_enabled
+    Label :
+        font_name : "fonts/Lcd.ttf"
+        text : root.my_text
+        font_size : "80dp"
+        color : 0.5,0.1,1,1
+    Switch :
+        text : "OFF"
+        size_hint : None,1
+        on_active :root.switch_button(self)
+    Slider :
+        id : Slider_Value
+        orientation : "vertical"
+       # on_value : root.slider_on_value(self)
+        min :0
+        max :100
+        value :50
+    BoxLayout :
+        Label :
+            font_name : "fonts/Lcd.ttf"
+        # text : root.my_value
+            text : str(int(Slider_Value.value))
+            font_size : "80dp"
+            color : 0.5,0.1,1,1
+        ProgressBar :
+            max :100
+            value : Slider_Value.value
+            min :0
+    TextInput :
+        size_hint : 0.2,None
+        id : my_text_input
+        text : "Foo"
+        multiline : False
+        on_text_validate : root.Text_Input_vali(self)
+    Label :
+        font_name : "fonts/Lcd.ttf"
+        text : root.my_text_input
+        font_size : "80dp"
+        color : 0.5,0.1,1,1
+<PageLayoutExample@PageLayout>:
+
+    MainWidget:
+    ScrollViewExample:
+<ScrollViewExample>:
+    StackLayoutExample:
+        size_hint : 1,None
+        height : self.minimum_height
+
+<StackLayoutExample>:
+
+<GridLayoutExample@GridLayout>:
+    # rows
+    # cols
+    cols : 3
+    Button:
+        text:"1"
+    BoxLayoutExample:
+    Button:
+        text:"2"
+    Button:
+        text:"3"
+    Button:
+        text:"4"
+
+<AnchorLayoutExample>:
+    # right,left,center
+    #anchor_x
+    # bottom, top, center
+    #anchor_y
+    Button:
+        text:"Hello"
+
+<BoxLayoutExample>:
+    orientation : "horizontal"
+    Button:
+        text : "A"
+        #size : "40dp","40dp"
+        size_hint : 1,0.5
+        # height: "60dp"
+        # x, center_x,right
+        # y, center_y,top
+        pos_hint : {"y":0.25}
+    BoxLayout :
+        orientation : "vertical"
+        Button:
+            text : "B"
+            size_hint : 1,1
+        Button:
+            text : "C"
+
+<MainWidget>:
+    Button:
+        text : "Hello Button"
+        size : "100dp","40"
+        pos : "100dp","200dp"
+    Label:
+        text : "Hello Button"
+        size : "100dp","40"
+        pos : "100dp","100dp"
